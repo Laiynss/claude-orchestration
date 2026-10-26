@@ -4,3 +4,4 @@
 - 2026-10-17: two-week study of Claude's behaviour
 - 2026-10-19: custom tooling, prototype
 - 2026-10-23: custom tool finalised for certain tasks
+- 2026-10-26: CLAUDE.md rules improved
