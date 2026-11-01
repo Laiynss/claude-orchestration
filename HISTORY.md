@@ -6,3 +6,4 @@
 - 2026-10-23: custom tool finalised for certain tasks
 - 2026-10-26: CLAUDE.md rules improved
 - 2026-10-28: follow-up study of the behaviour
+- 2026-11-01: tool extended to Blender, Roblox Studio, audio
