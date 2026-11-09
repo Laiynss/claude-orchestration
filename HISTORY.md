@@ -9,3 +9,4 @@
 - 2026-11-01: tool extended to Blender, Roblox Studio, audio
 - 2026-11-04: tool named Prisme
 - 2026-11-07: rules rebuilt, first hooks and guardrails tested
+- 2026-11-09: batch delegation script
