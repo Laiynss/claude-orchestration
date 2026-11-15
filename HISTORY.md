@@ -11,3 +11,4 @@
 - 2026-11-07: rules rebuilt, first hooks and guardrails tested
 - 2026-11-09: batch delegation script
 - 2026-11-12: render queue and shared instruction file
+- 2026-11-15: headless agent launcher
