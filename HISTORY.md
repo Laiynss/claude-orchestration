@@ -13,3 +13,4 @@
 - 2026-11-12: render queue and shared instruction file
 - 2026-11-15: headless agent launcher
 - 2026-11-18: last change to the queue engine
+- 2026-11-20: instruction file grows
