@@ -15,3 +15,4 @@
 - 2026-11-18: last change to the queue engine
 - 2026-11-20: instruction file grows
 - 2026-11-22: rules against doing what is easy, work for the viewer
+- 2026-11-25: rules on looking at everything, agents and compaction
