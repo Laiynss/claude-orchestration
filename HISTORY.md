@@ -16,3 +16,4 @@
 - 2026-11-20: instruction file grows
 - 2026-11-22: rules against doing what is easy, work for the viewer
 - 2026-11-25: rules on looking at everything, agents and compaction
+- 2026-11-28: rule against creating what exists in better form
