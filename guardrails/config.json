@@ -1,3 +1,4 @@
 {
-  "required": ["{project}/CLAUDE.md"]
+  "required": [],
+  "if_present": ["{project}/CLAUDE.md"]
 }

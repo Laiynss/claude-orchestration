@@ -15,7 +15,10 @@ simulated hook events only.
 - "In full" means `Read` returned every line, in one call or several.
 - The record is cleared at session start, resume, clear, fork and compaction, and a changed file must be read again.
 - Each subagent must read the files itself.
-- A missing required file, or an internal error, blocks.
+- Files under `required` must exist: if one is missing, everything is blocked.
+- Files under `if_present` must be read only when they exist. By default this is the project's `CLAUDE.md`, so a
+  project without one is not blocked.
+- An internal error blocks.
 
 ## Install (the user does it, not Claude)
 
@@ -25,7 +28,7 @@ simulated hook events only.
 The second command needs an administrator PowerShell. It copies the guardrail to
 `C:\Program Files\ClaudeCode\guardrails` and writes `C:\Program Files\ClaudeCode\managed-settings.json`.
 Hooks set there cannot be disabled by user or project settings. It refuses to overwrite an existing file.
-`config.json` accepts `{project}` and `~`, for example `["~/.claude/CLAUDE.md"]`.
+`config.json` accepts `{project}` and `~`, for example `{"required": ["~/.claude/CLAUDE.md"]}`.
 Requires Claude Code 2.1.295 or later (`onFailure: block`).
 
 ## What makes "Claude cannot modify it" true, and its limits
@@ -34,7 +37,7 @@ Requires Claude Code 2.1.295 or later (`onFailure: block`).
 - The script also refuses edits to its own folder, to managed settings and to `.claude` settings files. For shell
   commands this is a text match that can be circumvented; it is not a security boundary.
 - The copy in this repository is not protected until installed. Python must be somewhere a normal user cannot write.
-- `CLAUDE.md` itself is not locked.
+- `CLAUDE.md` itself is not locked. A file listed under `if_present` that gets deleted is no longer asked for.
 - It proves the lines were returned to the model, not that they were understood or followed.
 - The record of what was read lives in a user folder; it is not tamper-proof.
 

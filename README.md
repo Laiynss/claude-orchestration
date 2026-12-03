@@ -1,14 +1,16 @@
-# Claude Code orchestration kit
+# Claude orchestration
 
-A small setup for running Claude Code on one Windows machine: written operating rules, a job queue, two delegation
-scripts and an example MCP server. It is not a framework.
+A study of Claude through daily use, and what came out of it: written operating rules, guardrail hooks, a job queue,
+two delegation scripts and an example MCP server, for Claude Code on one Windows machine. It is not a framework.
+
+- [The study: what went wrong and what was built in response](STUDY.md)
+- [How to Claude](HOW_TO_CLAUDE.md)
+- [Timeline](HISTORY.md)
 
 ## Problem
 - Several sessions share one machine: heavy jobs started in parallel compete for memory.
 - Work sometimes has to be handed to a separate agent with its own budget and tool list.
 - Working rules get lost between sessions and after context compaction unless they are written down.
-
-[How to Claude](HOW_TO_CLAUDE.md)
 
 ## Architecture
 
@@ -70,6 +72,9 @@ your own: [guardrails/README.md](guardrails/README.md).
   each other.
 - The engine stops after 10 idle minutes.
 - There is no cancel command for a running job.
+
+## Contact
+Questions: [open an issue](https://github.com/Laiynss/claude-orchestration/issues/new) or write to laiynzz@proton.me.
 
 ## License
 MIT, see `LICENSE`.

@@ -29,10 +29,13 @@ def project_dir(event):
 
 def required_files(event):
     config = json.loads((HERE / "config.json").read_text(encoding="utf-8-sig"))
-    files = [norm(os.path.expanduser(p.replace("{project}", project_dir(event)))) for p in config["required"]]
-    if not files:
-        raise ValueError("config.json lists no required file")
-    return files
+    def resolve(key):
+        return [norm(os.path.expanduser(p.replace("{project}", project_dir(event)))) for p in config.get(key, [])]
+
+    required, optional = resolve("required"), resolve("if_present")
+    if not required and not optional:
+        raise ValueError("config.json lists no file")
+    return required + [p for p in optional if os.path.isfile(p)]
 
 
 def state_dir():
@@ -147,7 +150,9 @@ def post_tool_use(event):
 def session_start(event):
     for f in state_dir().glob(safe(event["session_id"]) + "--*.json"):
         f.unlink()
-    print("Before any action, read these files in full with the Read tool: " + "; ".join(required_files(event)))
+    files = required_files(event)
+    if files:
+        print("Before any action, read these files in full with the Read tool: " + "; ".join(files))
 
 
 def main():
