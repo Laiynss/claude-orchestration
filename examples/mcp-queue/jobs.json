@@ -1,1 +1,4 @@
-x
+{
+  "hello": "echo hello from the queue",
+  "fail": "exit 3"
+}
