@@ -8,6 +8,8 @@ scripts and an example MCP server. It is not a framework.
 - Work sometimes has to be handed to a separate agent with its own budget and tool list.
 - Working rules get lost between sessions and after context compaction unless they are written down.
 
+[How to Claude](HOW_TO_CLAUDE.md)
+
 ## Architecture
 
     CLAUDE.md                   rules read by Claude Code (original French wording, spelling corrected, with English rendering)
